@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grown Trees - Next Gen Growth</title>
+
+<style>
+:root {
+  --bg: #ffffff;
+  --text: #111;
+  --card: #f4f4f4;
+}
+
+.dark {
+  --bg: #121212;
+  --text: #fff;
+  --card: #1e1e1e;
+}
+
+body {
+  margin: 0;
+  font-family: Arial;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s;
+}
+
+header {
+  padding: 15px;
+  text-align: center;
+  background: #2e7d32;
+  color: white;
+}
+
+.section {
+  padding: 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.card {
+  background: var(--card);
+  padding: 15px;
+  margin-top: 15px;
+  border-radius: 10px;
+}
+
+button {
+  padding: 10px;
+  margin-top: 10px;
+  background: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+
+select {
+  padding: 10px;
+  width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌱 Grown Trees</h1>
+  <p>Next Generation Growth Platform</p>
+  <button onclick="toggleMode()">Toggle Dark Mode</button>
+</header>
+
+<div class="section">
+
+  <div class="card">
+    <h2>Select Your Level</h2>
+    <select id="level">
+      <option value="">--Choose--</option>
+      <option value="12">12th Pass</option>
+      <option value="iti">ITI Student</option>
+      <option value="college">College Student</option>
+    </select>
+
+    <button onclick="showPath()">Get Path</button>
+    <p id="result"></p>
+  </div>
+
+  <div class="card">
+    <h2>Skills for Future</h2>
+    <ul>
+      <li>Technical Skills (Fitter, Machine Work)</li>
+      <li>Digital Skills (Editing, AI Tools)</li>
+      <li>Communication Skills</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Quick Action</h2>
+    <button onclick="motivate()">Motivate Me 🚀</button>
+    <p id="motivation"></p>
+  </div>
+
+</div>
+
+<script>
+function toggleMode() {
+  document.body.classList.toggle("dark");
+}
+
+function showPath() {
+  let level = document.getElementById("level").value;
+  let result = "";
+
+  if(level === "12") {
+    result = "Options: ITI, Diploma, Skill Courses";
+  }
+  else if(level === "iti") {
+    result = "Options: Job, Apprenticeship, Upgrade Skills";
+  }
+  else if(level === "college") {
+    result = "Options: Job, Freelancing, Higher Study";
+  }
+  else {
+    result = "Please select your level";
+  }
+
+  document.getElementById("result").innerText = result;
+}
+
+function motivate() {
+  let lines = [
+    "Start small, grow daily 🌱",
+    "Skill > Degree",
+    "Consistency beats talent",
+    "Your future is built today"
+  ];
+
+  let random = lines[Math.floor(Math.random() * lines.length)];
+  document.getElementById("motivation").innerText = random;
+}
+</script>
+
+</body>
+</html>
